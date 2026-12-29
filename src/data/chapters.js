@@ -1,0 +1,73 @@
+
+export const chapters = [
+  {
+    id: 1,
+    slug: "being",
+    title: "The Colours of Being",
+    subtitle: "Where everything begins",
+    description: "A collection of poems about affection, innocence, dreams and the beauty of being.",
+    theme: {
+      background:"#D2CCC2",
+      hoverBackground:"#EAE4DA",
+      text:"#514B43",
+      accent:"#817467",
+    },
+    atmosphere: "petals",
+  },
+  {
+    id: 2,
+    slug: "seasons",
+    title: "The Fading Seasons",
+    subtitle: "Memories carried by time",
+    description: "Poems about memories, changing seasons, time and fading relationships.",
+    theme: {
+      background: "#C4C8BE",
+      hoverBackground: "#DCE0D5",
+      text:"#454D43",
+      accent:"#6F796B",
+    },
+    atmosphere: "leaves",
+  },
+  {
+    id: 3,
+    slug: "hollow",
+    title: "The Hollow Within",
+    subtitle: "A journey into oneself",
+    description: "An inward journey through loneliness, identity, guilt and regret.",
+    theme: {
+      background:"#777875",
+      hoverBackground:"#626460",
+      text: "#F0EDE5",
+      accent: "#D8D4C9",
+    },
+    atmosphere: "ash",
+  },
+  {
+    id: 4,
+    slug: "illusions",
+    title: "Beyond the Illusions",
+    subtitle: "Between truth and deception",
+    description: "Poems exploring appearances, deception, desire and truth.",
+    theme: {
+      background:"#77727C",
+      hoverBackground:"#625D69",
+      text: "#F1EAF0",
+      accent: "#DCD2DF",
+    },
+    atmosphere: "mist",
+  },
+  {
+    id: 5,
+    slug: "remains",
+    title: "What Remains",
+    subtitle: "All that survives the journey",
+    description: "A reflection on acceptance, change, healing and what remains.",
+    theme: {
+      background:"#89969A",
+      hoverBackground:"#707F84",
+      text: "#E8EFED",
+      accent: "#D5DEDF",
+    },
+    atmosphere: "drift",
+  },
+];

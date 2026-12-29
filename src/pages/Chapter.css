@@ -1,0 +1,418 @@
+/* =========================================
+   CHAPTER PAGE
+========================================= */
+
+.chapter-page {
+  min-height: 100vh;
+  padding: 30px 8%;
+  position: relative;
+  isolation: isolate;
+  transition: background-color 0.5s ease;
+}
+
+.chapter-page > *:not(.atmosphere) {
+  position: relative;
+  z-index: 1;
+}
+
+.back-link {
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.chapter-content {
+  max-width: 750px;
+  margin: 150px auto 0;
+  text-align: center;
+}
+
+.chapter-label {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.chapter-content h1 {
+  font-size: 52px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.chapter-content h3 {
+  font-size: 19px;
+  font-weight: normal;
+  opacity: 0.7;
+  margin-bottom: 35px;
+}
+
+.chapter-description {
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin: auto;
+}
+
+@media (max-width: 600px) {
+  .chapter-content {
+    margin-top: 100px;
+  }
+
+  .chapter-content h1 {
+    font-size: 36px;
+  }
+}
+
+
+/* =========================================
+   POEM LIST
+========================================= */
+
+.poem-list {
+  margin-top: 80px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.poem-list h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.poem-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 18px 0;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.85;
+}
+
+.poem-item span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.poem-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0;
+}
+
+
+/* =========================================
+   MAIN CHAPTER LAYOUT
+========================================= */
+
+.chapter-layout {
+  min-height: auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 100px 9% 0;
+}
+
+
+/* Chapter introduction */
+
+.chapter-intro {
+  max-width: 530px;
+  animation: introSlide 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.4s;
+}
+
+.chapter-heading {
+  margin-bottom: 55px;
+}
+
+.chapter-label {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.chapter-divider {
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  margin: 25px 0 28px;
+}
+
+.chapter-heading h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 4.5vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin: 0;
+  max-width: 520px;
+}
+
+.chapter-subtitle {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  font-style: italic;
+  opacity: 0.75;
+  margin-top: 22px;
+}
+
+
+/* Chapter description */
+
+.chapter-description-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 440px;
+  margin-top: 15px;
+}
+
+.description-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  line-height: 1;
+  opacity: 0.55;
+}
+
+.chapter-description {
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  line-height: 2;
+  font-weight: 400;
+  opacity: 0.8;
+  margin: 5px 0 0;
+}
+
+
+/* Chapter footer */
+
+.chapter-footer {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  opacity: 0.55;
+  margin-top: 65px;
+}
+
+
+/* =========================================
+   POEM PANEL
+========================================= */
+
+.poem-panel {
+  width: 100%;
+  max-width: 580px;
+}
+
+.poem-panel-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+  opacity: 0.65;
+}
+
+.poem-panel h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.poem-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poem-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 72px;
+  padding: 12px 20px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  cursor: pointer;
+
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.poem-card span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  min-width: 25px;
+}
+
+.poem-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.poem-card:hover {
+  transform: translateX(8px);
+  background: rgba(255, 255, 255, 0.2);
+  padding-left: 25px;
+}
+
+.poem-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.poem-arrow {
+  margin-left: auto;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.poem-card:hover .poem-arrow {
+  opacity: 0.7;
+  transform: translate(3px, -3px);
+}
+
+
+/* =========================================
+   CHAPTER ANIMATIONS
+========================================= */
+
+@keyframes introSlide {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes poemsSlide {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 850px) {
+  .chapter-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 100px 7% 50px;
+  }
+
+  .poem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CHAPTER NAVIGATION */
+
+.chapter-navigation {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+
+    max-width: 1100px;
+    margin: 70px auto 0;
+    padding: 28px 0;
+
+    border-top: 1px solid currentColor;
+}
+
+.chapter-navigation a,
+.chapter-nav-disabled {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 45%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.chapter-nav-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+.chapter-nav-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.chapter-navigation > :last-child {
+    text-align: right;
+}
+
+.chapter-nav-disabled {
+    opacity: 0.3;
+}
+
+.chapter-navigation a {
+    transition: opacity 0.3s ease;
+}
+
+.chapter-navigation a:hover {
+    opacity: 0.65;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 768px) {
+    .chapter-navigation {
+        margin-top: 45px;
+        padding: 20px 0;
+        gap: 15px;
+    }
+
+    .chapter-nav-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .chapter-nav-title {
+        font-size: 20px;
+    }
+}

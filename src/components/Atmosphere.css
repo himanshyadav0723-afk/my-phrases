@@ -1,0 +1,402 @@
+/* =========================================
+   ATMOSPHERE
+========================================= */
+
+/* Atmosphere container */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Falling petals */
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 11px;
+  height: 16px;
+  border-radius: 80% 10% 80% 10%;
+  background: rgba(174, 126, 119, 0.38);
+  animation: petalFall linear infinite;
+}
+
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.65;
+  }
+
+  25% {
+    transform: translate3d(var(--sway), 25vh, 0) rotate(90deg);
+  }
+
+  50% {
+    transform: translate3d(var(--drift), 50vh, 0) rotate(180deg);
+  }
+
+  75% {
+    transform: translate3d(var(--sway), 75vh, 0) rotate(270deg);
+  }
+
+  90% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate3d(
+      calc(var(--drift) * -0.5),
+      105vh,
+      0
+    ) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+/* Falling leaves */
+.leaf {
+  position: absolute;
+  top: -30px;
+  animation: leafFall linear infinite;
+  opacity: 0;
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  25% {
+    transform: translate3d(var(--sway), 25vh, 0) rotate(100deg);
+  }
+
+  50% {
+    transform: translate3d(var(--drift), 50vh, 0) rotate(220deg);
+  }
+
+  75% {
+    transform: translate3d(var(--sway), 75vh, 0) rotate(300deg);
+  }
+
+  90% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translate3d(
+      calc(var(--drift) * -0.5),
+      105vh,
+      0
+    ) rotate(400deg);
+    opacity: 0;
+  }
+}
+
+
+/* Falling ash */
+.ash {
+  position: absolute;
+  top: -30px;
+  opacity: 0;
+  animation: ashFall 18s ease-in-out infinite;
+}
+
+@keyframes ashFall {
+  0% {
+    transform: translate(0, -30px) rotate(0deg);
+    opacity: 0;
+  }
+
+  12% {
+    transform: translate(12px, 12vh) rotate(35deg);
+    opacity: 0.8;
+  }
+
+  28% {
+    transform: translate(-8px, 24vh) rotate(-25deg);
+  }
+
+  40% {
+    transform: translate(12px, 34vh) rotate(45deg);
+  }
+
+  52% {
+    transform: translate(35px, 40vh) rotate(100deg);
+  }
+
+  /* Gentle upward movement */
+  65% {
+    transform: translate(65px, 34vh) rotate(160deg);
+  }
+
+  /* Gradually returns to falling */
+  76% {
+    transform: translate(85px, 45vh) rotate(220deg);
+  }
+
+  88% {
+    transform: translate(55px, 75vh) rotate(280deg);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate(18px, 110vh) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+/* Chapter IV - Visible drifting mist */
+
+.mist-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mist-layer {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 180px;
+  border-radius: 50%;
+
+  background:
+  radial-gradient(ellipse at 25% 55%,
+    rgba(220, 214, 226, 0.45),
+    transparent 65%),
+  radial-gradient(ellipse at 55% 40%,
+    rgba(207, 203, 218, 0.55),
+    transparent 60%),
+  radial-gradient(ellipse at 80% 60%,
+    rgba(220, 214, 226, 0.35),
+    transparent 65%);
+
+  filter: blur(22px);
+  animation: mistDrift 22s ease-in-out infinite alternate;
+}
+
+.mist-one {
+  bottom: 2%;
+  height: 190px;
+  filter: blur(24px);
+  opacity: 0.75;
+}
+
+.mist-two {
+  bottom: 17%;
+  height: 130px;
+  filter: blur(32px);
+  opacity: 0.55;
+  animation-duration: 34s;
+  animation-delay: -8s;
+}
+
+.mist-three {
+  bottom: 30%;
+  height: 100px;
+  filter: blur(38px);
+  opacity: 0.4;
+  animation-duration: 40s;
+  animation-delay: -15s;
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translateX(-12%) translateY(8px) scaleY(0.8);
+  }
+
+  50% {
+    transform: translateX(0%) translateY(-12px) scaleY(1.15);
+  }
+
+  100% {
+    transform: translateX(12%) translateY(5px) scaleY(0.9);
+  }
+}
+
+/* Individual drifting mist wisps */
+
+.mist-atmosphere::before,
+.mist-atmosphere::after {
+  content: "";
+  position: absolute;
+  width: 65%;
+  height: 55px;
+  border-radius: 50%;
+  filter: blur(13px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(218, 212, 226, 0.35) 25%,
+    rgba(218, 212, 226, 0.5) 50%,
+    rgba(218, 212, 226, 0.2) 75%,
+    transparent
+  );
+  animation: wispDrift 28s ease-in-out infinite;
+}
+
+.mist-atmosphere::before {
+  left: -10%;
+  top: 58%;
+  transform: rotate(-5deg);
+}
+
+.mist-atmosphere::after {
+  right: -15%;
+  top: 72%;
+  height: 35px;
+  animation-delay: -9s;
+  animation-duration: 27s;
+}
+
+@keyframes wispDrift {
+  0% {
+    transform: translate(-25%, 12px) scale(0.85, 0.8) rotate(-4deg);
+  }
+
+  50% {
+    transform: translate(15%, -10px) scale(1.15, 1.2) rotate(2deg);
+  }
+
+  100% {
+    transform: translate(55%, 5px) scale(0.95, 0.9) rotate(-3deg);
+  }
+}
+
+
+
+/* Chapter V - Winter atmosphere */
+
+.drift-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cold mist resting near the ground */
+.drift-atmosphere::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 100px;
+
+  background:
+    radial-gradient(ellipse at 20% 100%,
+      rgba(231, 235, 234, 0.24), transparent 70%),
+    radial-gradient(ellipse at 60% 100%,
+      rgba(214, 224, 226, 0.2), transparent 65%),
+    radial-gradient(ellipse at 90% 100%,
+      rgba(235, 237, 233, 0.18), transparent 70%);
+
+  filter: blur(18px);
+  animation: winterMist 18s ease-in-out infinite alternate;
+}
+
+/* Snow particles */
+.drift-particle {
+  position: absolute;
+  bottom: 5px;
+  display: block;
+
+  background: rgba(238, 241, 239, 0.65);
+  opacity: 0.5;
+
+  animation: scatterDrift 14s ease-in-out infinite;
+}
+
+/* Small irregular snowflakes */
+.snow-flake {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+/* Fine snow carried by the wind */
+.snow-dust {
+  width: calc(var(--size) * 2.5);
+  height: 1px;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+/* Gentle movement */
+@keyframes scatterDrift {
+  /* Snow rests near the ground */
+  0%, 35% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+
+  /* A gentle gust lifts the snow */
+  45% {
+    transform: translate(
+      calc(var(--scatter) * 0.4),
+      calc(var(--lift) * -0.7)
+    ) rotate(70deg);
+    opacity: 0.65;
+  }
+
+  /* Snow rises and travels with the wind */
+  58% {
+    transform: translate(
+      var(--scatter),
+      calc(var(--lift) * -2.5)
+    ) rotate(150deg);
+    opacity: 0.7;
+  }
+
+  72% {
+    transform: translate(
+      calc(var(--scatter) * 1.5),
+      calc(var(--lift) * -2)
+    ) rotate(210deg);
+    opacity: 0.55;
+  }
+
+  /* Snow slowly descends */
+  88% {
+    transform: translate(
+      calc(var(--scatter) * 1.8),
+      calc(var(--lift) * -0.4)
+    ) rotate(270deg);
+    opacity: 0.4;
+  }
+
+  /* Particles settle again */
+  100% {
+    transform: translate(
+      calc(var(--scatter) * 2),
+      0
+    ) rotate(320deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes winterMist {
+  from {
+    transform: translateX(-3%) scaleY(0.9);
+  }
+
+  to {
+    transform: translateX(3%) scaleY(1.15);
+  }
+}
